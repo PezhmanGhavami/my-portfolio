@@ -64,7 +64,7 @@ export const homepageContent = {
         highlights: [
           "Collaborated on several redesigns of the investment app and refactored the React code behind them.",
           "Helped resolve recurring frontend errors and warnings that appeared in Sentry and during normal use.",
-          "Reworked TanStack Query's retry handling with the team to stop retry loops on failed requests.",
+          "Helped fix React layout bugs that reset TanStack Query state during re-renders, causing failed requests to retry in a loop.",
         ],
       },
       {
