@@ -1,0 +1,388 @@
+<!doctype html>
+<!-- Print on A4 with browser headers and footers disabled. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="Pezhman Ghavami" />
+    <title>Pezhman Ghavami | Résumé</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 18mm 19mm;
+      }
+
+      body {
+        margin: 0;
+        color: #192331;
+        font:
+          11pt / 1.42 "Segoe UI",
+          Arial,
+          sans-serif;
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      dl,
+      dd {
+        margin: 0;
+      }
+
+      h1 {
+        color: #111925;
+        font-size: 29pt;
+        font-weight: 700;
+        line-height: 1.1;
+      }
+
+      .title {
+        margin-top: 3pt;
+        color: #234c71;
+        font-size: 14pt;
+        font-weight: 600;
+      }
+
+      .contact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2pt 12pt;
+        margin-top: 7pt;
+        font-size: 9.5pt;
+        font-style: normal;
+      }
+
+      a {
+        color: #234c71;
+        text-decoration-thickness: 0.65pt;
+        text-underline-offset: 2pt;
+      }
+
+      .summary {
+        margin-top: 12pt;
+      }
+
+      section {
+        margin-top: 15pt;
+      }
+
+      h2 {
+        margin-bottom: 8pt;
+        padding-bottom: 3pt;
+        border-bottom: 1pt solid #a7b7c8;
+        color: #234c71;
+        font-size: 13pt;
+        font-weight: 700;
+      }
+
+      h3 {
+        font-size: 11pt;
+        font-weight: 700;
+      }
+
+      article {
+        break-inside: avoid;
+      }
+
+      article + article {
+        margin-top: 10pt;
+      }
+
+      .entry-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1pt 8pt;
+      }
+
+      .dates,
+      .continuation {
+        color: #414f60;
+        font-size: 9.5pt;
+      }
+
+      .dates {
+        white-space: nowrap;
+      }
+
+      ul {
+        margin-top: 3pt;
+        padding-left: 15pt;
+      }
+
+      li + li {
+        margin-top: 3pt;
+      }
+
+      .continuation {
+        margin-bottom: -4pt;
+      }
+
+      .project p,
+      .education p {
+        margin-top: 2pt;
+      }
+
+      .skills > div + div {
+        margin-top: 4pt;
+      }
+
+      .skills dt,
+      .skills dd {
+        display: inline;
+      }
+
+      .skills dt {
+        margin-right: 5pt;
+        font-weight: 700;
+      }
+
+      @media screen {
+        body {
+          box-sizing: border-box;
+          max-width: 210mm;
+          margin: 0 auto;
+          padding: 18mm 19mm;
+        }
+      }
+
+      @media print {
+        .second-page {
+          break-before: page;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Pezhman Ghavami</h1>
+        <p class="title">Full-Stack Engineer</p>
+        <address class="contact">
+          <span>Shiraz, Iran</span>
+          <a href="mailto:pejmanghavami@gmail.com">pejmanghavami@gmail.com</a>
+          <a href="tel:+989202101244">+98 920 210 1244</a>
+          <a href="https://pezhmangh.ir/">Portfolio</a>
+          <a href="https://github.com/PezhmanGhavami">GitHub</a>
+          <a href="https://www.linkedin.com/in/pezhmanghavami">LinkedIn</a>
+        </address>
+        <p class="summary">
+          Full-stack engineer with around eight years of professional experience
+          building web applications. I design React and Next.js frontends,
+          modernize existing codebases, and build the services that support
+          them.
+        </p>
+      </header>
+
+      <section aria-labelledby="experience">
+        <h2 id="experience">Professional experience</h2>
+
+        <article>
+          <div class="entry-heading">
+            <h3>Front-End Engineer (Contract) | TapsiFood</h3>
+            <p class="dates">Aug 2025 - Present</p>
+          </div>
+          <ul>
+            <li>
+              Independently designed and built all four Tapsi Chef frontends for
+              employee ordering, corporate meal programs, restaurant operations,
+              and internal administration.
+            </li>
+            <li>
+              Built a local print bridge in Go so restaurants can print kitchen
+              and delivery receipts on USB, serial, and network thermal
+              printers.
+            </li>
+            <li>
+              Built checkout and wallet flows, meal budget controls, and vendor
+              order reporting with Next.js and TypeScript.
+            </li>
+            <li>
+              Established Tapsi Supply's initial monorepo with Turborepo and
+              shared packages for its Next.js apps.
+            </li>
+            <li>
+              Added Sentry monitoring and standardized agent instructions and
+              automated checks across the four Tapsi Chef apps.
+            </li>
+          </ul>
+        </article>
+
+        <article>
+          <div class="entry-heading">
+            <h3>Front-End Developer (Full-Time) | EcoTrust</h3>
+            <p class="dates">Jan - Jul 2026 (approx.)</p>
+          </div>
+          <ul>
+            <li>
+              Collaborated on multiple application redesigns and refactored the
+              React code behind them.
+            </li>
+            <li>
+              Helped resolve recurring frontend errors and warnings that
+              appeared in Sentry and during normal use.
+            </li>
+            <li>
+              Reworked TanStack Query's retry handling with the team to stop
+              retry loops on failed requests.
+            </li>
+          </ul>
+        </article>
+
+        <article>
+          <div class="entry-heading">
+            <h3>
+              Senior Full-Stack Engineer |
+              <a href="https://md.co.uk/">MD.co.uk</a>
+            </h3>
+            <p class="dates">Nov 2024 - Jun 2025</p>
+          </div>
+          <ul>
+            <li>
+              Led development of a drag-and-drop site builder with content
+              management, menu and form builders, and image uploads.
+            </li>
+            <li>
+              Consolidated legacy sites on the new platform and improved website
+              performance and search visibility.
+            </li>
+            <li>
+              Refactored a patient and clinician application and replaced
+              duplicated interface code with reusable components.
+            </li>
+          </ul>
+        </article>
+
+        <article>
+          <div class="entry-heading">
+            <h3>Front-End Developer | Quarkino</h3>
+            <p class="dates">Jul 2023 - Nov 2024</p>
+          </div>
+          <ul>
+            <li>
+              Migrated legacy Vue 2 applications to Next.js and helped rebuild
+              the core product and client sites for ICIB and Depoint in React.
+            </li>
+            <li>
+              Created a reusable Next.js starter and consolidated frontend
+              applications in a monorepo.
+            </li>
+            <li>
+              Built a software development kit for the company's headless
+              content management system.
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <div class="second-page">
+        <p class="continuation">Pezhman Ghavami | Full-Stack Engineer</p>
+        <section aria-labelledby="experience-continued">
+          <h2 id="experience-continued">Professional experience (continued)</h2>
+          <article>
+            <div class="entry-heading">
+              <h3>Full-Stack Engineer and Co-Founder | Rayabot</h3>
+              <p class="dates">May 2017 - Feb 2022</p>
+            </div>
+            <ul>
+              <li>
+                Led a small engineering and design team that launched a trading
+                software platform.
+              </li>
+              <li>
+                Built a React admin dashboard and wrote Jest tests for the admin
+                and user dashboards.
+              </li>
+              <li>
+                Built D3.js visualizations for trade logs and developed trading
+                indicators and automation for cTrader and TradingView.
+              </li>
+              <li>
+                Optimized the trading algorithm to run historical simulations
+                faster.
+              </li>
+            </ul>
+          </article>
+        </section>
+
+        <section aria-labelledby="projects">
+          <h2 id="projects">Selected projects</h2>
+          <article class="project">
+            <h3>
+              <a href="https://github.com/PezhmanGhavami/clothing-shop"
+                >Clothing Shop</a
+              >
+            </h3>
+            <p>
+              Next.js storefront with static generation, incremental
+              regeneration, and a catalog built with Prisma and PostgreSQL.
+            </p>
+          </article>
+          <article class="project">
+            <h3>
+              <a href="https://github.com/PezhmanGhavami/chat-app">Chat App</a>
+            </h3>
+            <p>
+              Chat prototype with real-time messaging over Socket.IO and
+              peer-to-peer calls over WebRTC.
+            </p>
+          </article>
+          <article class="project">
+            <h3>
+              <a href="https://github.com/PezhmanGhavami/sorting-visualizer"
+                >Sorting Visualizer</a
+              >
+            </h3>
+            <p>
+              Interactive React app that lets users follow sorting algorithms
+              step by step and rewind their progress.
+            </p>
+          </article>
+        </section>
+
+        <section aria-labelledby="skills">
+          <h2 id="skills">Technical skills</h2>
+          <dl class="skills">
+            <div>
+              <dt>Programming</dt>
+              <dd>TypeScript, JavaScript, Go</dd>
+            </div>
+            <div>
+              <dt>Frontend</dt>
+              <dd>
+                React, Next.js, TanStack Query, Zustand, Tailwind CSS, HTML, CSS
+              </dd>
+            </div>
+            <div>
+              <dt>Backend and data</dt>
+              <dd>Node.js, Express, PostgreSQL, Prisma, Drizzle ORM</dd>
+            </div>
+            <div>
+              <dt>Tools and testing</dt>
+              <dd>Git, Docker, Turborepo, Sentry, Jest, Cypress</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section aria-labelledby="education">
+          <h2 id="education">Education</h2>
+          <div class="education">
+            <div class="entry-heading">
+              <h3>Bachelor of Information Technology | Azad University</h3>
+              <p class="dates">Sep 2016 - Dec 2020</p>
+            </div>
+            <p>Shiraz, Iran</p>
+          </div>
+        </section>
+
+        <section aria-labelledby="languages">
+          <h2 id="languages">Languages</h2>
+          <p>Persian (native) · English (IELTS Academic 6.5)</p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
