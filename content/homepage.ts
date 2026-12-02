@@ -18,8 +18,6 @@ export const homepageContent = {
   intro: {
     title: "Pezhman Ghavami",
     subtitle: "Full-Stack Engineer",
-    summary:
-      "I designed and built the frontends for four independently deployed Tapsi Chef apps. I have more than eight years of professional experience building web applications and services.",
     links: {
       github: {
         title: "Click to visit my github",
