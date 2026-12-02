@@ -32,6 +32,9 @@ const Main = () => {
             <p className="text-xl sm:text-2xl">
               {homepageContent.intro.subtitle}
             </p>
+            <p className="text-base leading-relaxed text-neutral-300 sm:text-lg">
+              {homepageContent.intro.summary}
+            </p>
           </div>
           {/* Image and links section */}
           <div className="mb-6 flex flex-col justify-between sm:mb-0">
@@ -57,13 +60,6 @@ const Main = () => {
             </div>
           </div>
         </section>
-        {/* ABOUT */}
-        {/* <section className="scroll-m-16" id="about">
-          <SectionHeading>{homepageContent.about.title}</SectionHeading>
-          <div>
-            <p>{homepageContent.about.text}</p>
-          </div>
-        </section> */}
         {/* Work Experience */}
         <section className="scroll-m-16" id="work-experience">
           <SectionHeading>

@@ -10,7 +10,7 @@ export const homepageContent = {
       href: "#intro",
     },
     resumeButton: {
-      href: "/Pezhman-Ghavami-Resume.pdf", //https://flowcv.com/
+      href: "/Pezhman-Ghavami-Resume.pdf",
       title: "Click to download my resume",
       text: "Resume",
     },
@@ -18,6 +18,8 @@ export const homepageContent = {
   intro: {
     title: "Pezhman Ghavami",
     subtitle: "Full-Stack Engineer",
+    summary:
+      "I designed and built the frontends for four independently deployed Tapsi Chef apps. I have more than eight years of professional experience building web applications and services.",
     links: {
       github: {
         title: "Click to visit my github",
@@ -33,22 +35,48 @@ export const homepageContent = {
       },
     },
   },
-  // about: {
-  //   title: "About Me",
-  //   text: "A curious problem-solver with six+ years of experience crafting robust, scalable web solutions as a Full-Stack engineer.",
-  // },
   workExperiences: {
     title: "Work Experience",
     data: [
+      {
+        id: 7,
+        duration: "August 2025 - Present",
+        jobTitle: "Front-End Engineer (Contract) | TapsiFood",
+        highlights: [
+          "Independently designed and built all four Tapsi Chef frontends for employee ordering, corporate meal programs, restaurant operations, and internal administration.",
+          "Built a Go bridge for USB, serial, and network receipt printers. Fixed rate limits that interrupted large batches and added a 120-job regression test.",
+          "Built checkout and wallet flows, meal budget controls, and vendor order reporting with Next.js and TypeScript.",
+          "Established Tapsi Supply's initial monorepo with Turborepo and shared packages for its Next.js apps.",
+          "Standardized coding-agent workflows across four repositories with reusable skills, synchronized instructions, and automated checks. Added Sentry monitoring to all four apps.",
+        ],
+      },
+      {
+        id: 6,
+        duration: "December 2025 - Present",
+        jobTitle: "Front-End Engineer (Contract) | Vitelize Health",
+        highlights: [
+          "Built workflows in the Next.js back office for patient registration, case management, and subscription payments.",
+          "Added a queue for cases awaiting payment and tracked payments separately from case creation in the partner system.",
+        ],
+      },
+      {
+        id: 5,
+        duration: "January - July 2026",
+        jobTitle: "Front-End Developer | EcoTrust",
+        highlights: [
+          "Collaborated on several redesigns of the investment app and refactored the React code behind them.",
+          "Helped resolve recurring frontend errors and warnings that appeared in Sentry and during normal use.",
+          "Reworked TanStack Query's retry handling with the team to stop retry loops on failed requests.",
+        ],
+      },
       {
         id: 4,
         duration: "November 2024 - June 2025",
         jobTitle: "Senior Full-Stack Engineer | MD.co.uk",
         highlights: [
-          "Architected and led the development of a versatile visual site builder, featuring drag-and-drop functionality, a CMS for blogs and services, a menu maker, a form builder, and an integrated image uploader.",
-          "Spearheaded a major refactoring of the patient-doctor web application, optimizing the codebase by removing over 10,000 lines of code and creating reusable components, significantly boosting performance and maintainability.",
-          "Consolidated five legacy websites into a single, unified platform using the new site builder, resulting in a 30% increase in website traffic and a 20% rise in user engagement.",
-          "Improved the company's online visibility by enhancing the website's Lighthouse score, which boosted SEO performance by 20%.",
+          "Led development of a drag-and-drop site builder with content management, menu and form builders, and image uploads.",
+          "Consolidated legacy sites on the new platform and improved website performance and search visibility.",
+          "Refactored a patient and clinician application and replaced duplicated interface code with reusable components.",
         ],
       },
       {
@@ -56,44 +84,20 @@ export const homepageContent = {
         duration: "July 2023 - November 2024",
         jobTitle: "Front-End Developer | Quarkino",
         highlights: [
-          // TRIED ADDING METRICS
-          "Spearheaded the migration of legacy web applications and tools from Vue2 to Next.js 13, doubling page load speeds and cutting maintenance costs by 50%.",
-          "Created a reusable Next.js project template that reduced new project setup time by 50% and increased code consistency by 80%.",
-          "Collaborated with a cross-functional team to rewrite the core product and select client websites (ICIB, Depoint) using React. This resulted in a 40% growth in website traffic and a 25% enhancement in user engagement.",
-          "Designed and developed a robust SDK for Quarkino's headless CMS, enhancing front-end development efficiency by 35% and reducing integration time by 40%.",
-          "Implemented a mono repository architecture to consolidate diverse front-end applications into a single codebase, tripling build speeds and improving development efficiency by 45%.",
-          // ORIGINAL VERSION
-          // "Spearheaded the development and execution of a migration strategy to modernize legacy web applications and tools from Vue2 to Next.js 13, significantly enhancing Lighthouse performance metrics.",
-          // "Created a reusable Next.js project template to streamline new project initiation.",
-          // "Collaborated with a cross-functional team to rewrite our core product and select client websites, including ICIB and Depoint, using React technologies.",
-          // "Designed and developed a robust SDK for Quarkino's headless CMS, significantly enhancing front-end development efficiency.",
-          // "Successfully implemented a mono repo architecture to consolidate diverse front-end applications into a single codebase, significantly improving development efficiency.",
-        ],
-      },
-      {
-        id: 2,
-        duration: "February 2022 - April 2023",
-        jobTitle: "Career Break | Medical Leave",
-        highlights: [
-          "Navigated a medically mandated leave of absence for six months, followed by a comprehensive recovery plan that resulted in a seamless reintegration into the workplace with no productivity loss.",
-          "Completed 5 freelance projects over a four month period, delivering high quality web applications that increased client engagement by 30% and contributed to a 25% rise in overall website traffic.",
-          "Implemented three personal projects to maintain proficiency and explore new technologies to stay current with the industry trends.",
+          "Migrated legacy Vue 2 applications to Next.js and helped rebuild the core product and client sites for ICIB and Depoint in React.",
+          "Created a reusable Next.js starter and consolidated frontend applications in a monorepo.",
+          "Built a software development kit for the company's headless content management system.",
         ],
       },
       {
         id: 1,
         duration: "May 2017 - February 2022",
-        jobTitle: "Full-Stack Engineer & Co-Founder | Rayabot",
+        jobTitle: "Full-Stack Engineer and Co-Founder | Rayabot",
         highlights: [
-          "Led a team of four developers and a UI/UX designer to launch a SaaS product, driving a 150% revenue surge and 10x user growth in a single year.",
-          "Built and deployed a React-based Admin dashboard for managing users, server events, and clients of the SaaS product.",
-          "Achieved 100% test coverage by writing unit tests using Jest for the Admin and User dashboards.",
-          // "Participated in the development of an Electron.js app's UI using React.",
-          "Leveraged D3.js to visualize the trade log of the automated trading software, helping the trading team to improve trade accuracy by 50%, lower MDD by 20%, and increase yearly profits by 6%.",
-          "By optimizing the main trading bot, the algorithm ran 40% faster, resulting in quicker historical simulations and improved productivity.",
-          // "Improved performance of our primary indicator and made its initial calculation go from O(n^2) to O(n), drastically cutting draw time.",
-          "Partnered with the trading team to develop indicators and automated trading solutions for the cTrader and TradingView trading platforms.",
-          // "Closely collaborated with the trading team to turn their strategies into indicators and automated trading solutions in the cTrader platform and TradingView.",
+          "Led a small engineering and design team that launched a trading software platform.",
+          "Built a React admin dashboard and wrote Jest tests for the admin and user dashboards.",
+          "Built D3.js visualizations for trade logs and developed trading indicators and automation for cTrader and TradingView.",
+          "Optimized the trading algorithm to run historical simulations faster.",
         ],
       },
     ],
