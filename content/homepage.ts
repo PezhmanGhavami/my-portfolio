@@ -53,7 +53,7 @@ export const homepageContent = {
         duration: "December 2025 - Present",
         jobTitle: "Front-End Engineer (Contract) | Vitelize Health",
         highlights: [
-          "Built workflows in the Next.js back office for patient registration, case management, and subscription payments.",
+          "Built the Next.js back office from the ground up, including patient registration, case management, subscription payments, and refill requests.",
           "Added a queue for cases awaiting payment and tracked payments separately from case creation in the partner system.",
         ],
       },
