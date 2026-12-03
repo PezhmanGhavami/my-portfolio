@@ -1,16 +1,27 @@
 ARG NODE_IMAGE=node:24.21.0-alpine3.23@sha256:9ec4a2e289874ed0d722e1772ec2de45d2801541db8612f3638b26f128c69ac2
+# CI can pass an npm mirror here; elsewhere pnpm uses the npm registry.
+ARG pnpm_config_registry=https://registry.npmjs.org/
 
-FROM ${NODE_IMAGE} AS dependencies
+# pnpm's standalone binary for Alpine on x86-64, matching package.json's packageManager.
+FROM ${NODE_IMAGE} AS pnpm
+ARG pnpm_config_registry
+ADD --checksum=sha256:a62664a5b69b3eabedf1d8971eb5e54818cfe04550f26dcc6ac6b563530cdc1d \
+    ${pnpm_config_registry}@pnpm/exe.linux-x64-musl/-/exe.linux-x64-musl-12.18.0.tgz /tmp/pnpm.tgz
+RUN tar -xzf /tmp/pnpm.tgz -C /usr/local/bin --strip-components=1 package/pnpm \
+    && rm /tmp/pnpm.tgz && pnpm --version
+
+FROM pnpm AS dependencies
+ARG pnpm_config_registry
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN HUSKY=0 npm ci
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN HUSKY=0 pnpm install --frozen-lockfile
 
 FROM dependencies AS build
 ARG BASE_URL=https://pezhmangh.ir
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV BASE_URL=${BASE_URL}
 COPY . .
-RUN npm run build
+RUN pnpm run build
 
 FROM ${NODE_IMAGE} AS runtime
 WORKDIR /app
