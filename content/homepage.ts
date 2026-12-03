@@ -45,7 +45,7 @@ export const homepageContent = {
           "Engineered a Go bridge for USB, serial, and network receipt printers; isolated print and health polling from discovery rate limits and verified 120-job sequential batches with regression tests.",
           "Implemented checkout and wallet flows, meal budget controls, and vendor order reporting in Next.js and TypeScript.",
           "Established the initial Turborepo monorepo and shared packages for Tapsi Supply, TapsiFood's B2B grocery platform.",
-          "Built a synced multi-agent harness across four repositories, standardizing reusable skills, MCP tool configs, pre-push checks, and drift validation for Claude Code, Cursor, and Antigravity.",
+          "Built a synced multi-agent harness across four repositories, standardizing reusable skills, MCP tool configs, pre-push checks, and drift validation for Codex, Claude Code, and Cursor.",
         ],
       },
       {
