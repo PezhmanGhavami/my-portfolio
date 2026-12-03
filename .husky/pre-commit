@@ -9,8 +9,8 @@ if [ "$branch" = "stage" ]; then
   echo "Commits to stage branch are not allowed 😜"
   exit 1
 fi
- 
+
 echo 'Linting and formatting staged files ⏳'
 echo 'please be patient, this may take a while... ⏱️'
 
-npx lint-staged -v
+pnpm exec lint-staged -v

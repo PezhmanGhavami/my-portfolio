@@ -1,0 +1,33 @@
+# pnpm settings for this app. The app installs on its own, so this file names no packages.
+# Fail an install when a package's publisher trust drops below an earlier release's, which is
+# how a hijacked maintainer account usually shows. pnpm already holds back releases younger
+# than a day (minimumReleaseAge) and blocks unreviewed build scripts (strictDepBuilds).
+trustPolicy: no-downgrade
+
+# Install scripts run only for the packages named here.
+allowBuilds:
+  # pnpm installs its platform binding; the script only downloads one when that's missing.
+  unrs-resolver: false
+
+# Releases that published with less trust evidence than an earlier one. Each is old, and the
+# packages that need it pin its release line, which has no release with more evidence.
+trustPolicyExclude:
+  # eslint-config-next needs ^3.5.2; only the 4.x line has provenance.
+  - eslint-import-resolver-typescript@3.10.1
+  # Babel and ESLint plugins need ^6.3.1 (2023-07-10); only the 7.x line has provenance.
+  - semver@6.3.1
+
+minimumReleaseAgeExclude:
+  - '@next/env@16.5.0'
+  - '@next/eslint-plugin-next@16.5.0'
+  - '@next/swc-darwin-arm64@16.5.0'
+  - '@next/swc-darwin-x64@16.5.0'
+  - '@next/swc-linux-arm64-gnu@16.5.0'
+  - '@next/swc-linux-arm64-musl@16.5.0'
+  - '@next/swc-linux-x64-gnu@16.5.0'
+  - '@next/swc-linux-x64-musl@16.5.0'
+  - '@next/swc-win32-arm64-msvc@16.5.0'
+  - '@next/swc-win32-x64-msvc@16.5.0'
+  - eslint-config-next@16.5.0
+  - next@16.5.0
+  - prettier@3.10.2
