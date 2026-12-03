@@ -1,44 +1,32 @@
-FROM node:24 AS builder
+ARG NODE_IMAGE=node:24.21.0-alpine3.23@sha256:9ec4a2e289874ed0d722e1772ec2de45d2801541db8612f3638b26f128c69ac2
+
+FROM ${NODE_IMAGE} AS dependencies
 WORKDIR /app
+COPY package.json package-lock.json ./
+RUN HUSKY=0 npm ci
 
-# Copy package files ensuring proper line endings
-COPY package*.json ./
-COPY next.config.js ./
-
-# Install dependencies
-RUN npm ci
-
-# Copy source code with explicit handling for Windows line endings
+FROM dependencies AS build
+ARG BASE_URL=https://pezhmangh.ir
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV BASE_URL=${BASE_URL}
 COPY . .
-# Fix any potential Windows line ending issues in script files
-RUN find . -type f -name "*.js" -exec dos2unix {} \; || true
-RUN find . -type f -name "*.jsx" -exec dos2unix {} \; || true
-RUN find . -type f -name "*.tsx" -exec dos2unix {} \; || true
-RUN find . -type f -name "*.ts" -exec dos2unix {} \; || true
-
-# Build the application
 RUN npm run build
 
-FROM node:24-slim AS runner
+FROM ${NODE_IMAGE} AS runtime
 WORKDIR /app
-
-# Install dos2unix utility
-RUN apt-get update && apt-get install -y dos2unix && apt-get clean
-
-# Create user
-RUN groupadd --system --gid 1001 nodejs
-RUN useradd --system --uid 1001 nextjs
-
-# Copy built application
-COPY --from=builder /app/public ./public
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
-
-USER nextjs
-
+ARG BASE_URL=https://pezhmangh.ir
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000 BASE_URL=${BASE_URL}
+# Matches project-crm: this base predates CVE-2026-85091 and CVE-2026-4738 (zlib 1.4),
+# CVE-2026-107891 (musl), and CVE-2026-88822/88823/95691/95692/107496 (OpenSSL 3.5.9-r1).
+# Remove these minimums once the base digest ships the fixes.
+RUN apk add --no-cache "zlib>=1.4-r0" "musl>=1.2.5-r24" "musl-utils>=1.2.5-r24" "libssl3>=3.5.9-r1" "libcrypto3>=3.5.9-r1" \
+    && rm -rf /usr/local/lib/node_modules/npm /opt/yarn* \
+    && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
+COPY --from=build --chown=node:node /app/.next/standalone ./
+COPY --from=build --chown=node:node /app/.next/static ./.next/static
+COPY --from=build --chown=node:node /app/public ./public
+USER node
 EXPOSE 3000
-
-ENV PORT=3000
-ENV HOSTNAME="0.0.0.0"
-
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 CMD ["node", "server.js"]
