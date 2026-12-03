@@ -16,7 +16,7 @@
         margin: 0;
         color: #192331;
         font:
-          11pt / 1.42 "Segoe UI",
+          10.8pt / 1.42 "Segoe UI",
           Arial,
           sans-serif;
       }
@@ -33,7 +33,7 @@
 
       h1 {
         color: #111925;
-        font-size: 29pt;
+        font-size: 28pt;
         font-weight: 700;
         line-height: 1.1;
       }
@@ -41,7 +41,7 @@
       .title {
         margin-top: 3pt;
         color: #234c71;
-        font-size: 14pt;
+        font-size: 13.5pt;
         font-weight: 600;
       }
 
@@ -60,12 +60,17 @@
         text-underline-offset: 2pt;
       }
 
+      h3 a {
+        color: #192331;
+        text-decoration-color: #8da4ba;
+      }
+
       .summary {
-        margin-top: 12pt;
+        margin-top: 11pt;
       }
 
       section {
-        margin-top: 15pt;
+        margin-top: 14pt;
       }
 
       h2 {
@@ -73,12 +78,12 @@
         padding-bottom: 3pt;
         border-bottom: 1pt solid #a7b7c8;
         color: #234c71;
-        font-size: 13pt;
+        font-size: 12.5pt;
         font-weight: 700;
       }
 
       h3 {
-        font-size: 11pt;
+        font-size: 10.8pt;
         font-weight: 700;
       }
 
@@ -121,7 +126,6 @@
         margin-bottom: -4pt;
       }
 
-      .project p,
       .education p {
         margin-top: 2pt;
       }
@@ -160,20 +164,21 @@
     <main>
       <header>
         <h1>Pezhman Ghavami</h1>
-        <p class="title">Full-Stack Engineer</p>
+        <p class="title">
+          Senior Frontend Engineer | React, Next.js &amp; TypeScript
+        </p>
         <address class="contact">
           <span>Shiraz, Iran</span>
           <a href="mailto:pejmanghavami@gmail.com">pejmanghavami@gmail.com</a>
           <a href="tel:+989202101244">+98 920 210 1244</a>
-          <a href="https://pezhmangh.ir/">Portfolio</a>
           <a href="https://github.com/PezhmanGhavami">GitHub</a>
           <a href="https://www.linkedin.com/in/pezhmanghavami">LinkedIn</a>
         </address>
         <p class="summary">
-          Full-stack engineer with more than eight years of professional
-          experience building web applications. I design React and Next.js
-          frontends, modernize existing codebases, and build the services that
-          support them.
+          Senior frontend engineer with eight years of experience building
+          production React, Next.js, and TypeScript applications from the ground
+          up. I own frontend architecture, modernize legacy codebases, and build
+          supporting backend services in Node.js and Go.
         </p>
       </header>
 
@@ -182,33 +187,35 @@
 
         <article>
           <div class="entry-heading">
-            <h3>Front-End Engineer (Contract) | TapsiFood</h3>
-            <p class="dates">Aug 2025 - Present</p>
+            <h3>Frontend Engineer (Part-Time Contract) | TapsiFood</h3>
+            <p class="dates">Aug 2025 – Present</p>
           </div>
           <ul>
             <li>
-              Independently designed and built all four
+              Independently architected and built all four
               <a href="https://tapsichef.ir/fa">Tapsi Chef</a> frontends for
               employee ordering, corporate meal programs, restaurant operations,
               and internal administration.
             </li>
             <li>
-              Built a Go bridge for USB, serial, and network receipt printers.
-              Fixed rate limits that interrupted large batches and added a
-              120-job regression test.
+              Engineered a Go bridge for USB, serial, and network receipt
+              printers; isolated print and health polling from discovery rate
+              limits and verified 120-job sequential batches with regression
+              tests.
             </li>
             <li>
-              Built checkout and wallet flows, meal budget controls, and vendor
-              order reporting with Next.js and TypeScript.
+              Implemented checkout and wallet flows, meal budget controls, and
+              vendor order reporting in Next.js and TypeScript.
             </li>
             <li>
-              Established Tapsi Supply's initial monorepo with Turborepo and
-              shared packages for its Next.js apps.
+              Established the initial Turborepo monorepo and shared packages for
+              <a href="https://tapsifood.supply/">Tapsi Supply</a>, TapsiFood's
+              B2B grocery platform.
             </li>
             <li>
-              Standardized coding-agent workflows across four repositories with
-              reusable skills, synchronized instructions, and automated checks.
-              Added Sentry monitoring to all four apps.
+              Built a synced multi-agent harness across four repositories,
+              standardizing reusable skills, MCP tool configs, pre-push checks,
+              and drift validation for Claude Code, Cursor, and Antigravity.
             </li>
           </ul>
         </article>
@@ -216,20 +223,21 @@
         <article>
           <div class="entry-heading">
             <h3>
-              Front-End Engineer (Contract) |
+              Frontend Engineer (Part-Time Contract) |
               <a href="https://www.vitelizehealth.com/">Vitelize Health</a>
             </h3>
-            <p class="dates">Dec 2025 - Present</p>
+            <p class="dates">Dec 2025 – Present</p>
           </div>
           <ul>
             <li>
-              Built the Next.js back office from the ground up, including
-              patient registration, case management, subscription payments, and
-              refill requests.
+              Owned and built the Next.js back office from the ground up
+              alongside mobile and backend teams, covering patient registration,
+              case management, subscription payments, and refill requests.
             </li>
             <li>
-              Added a queue for cases awaiting payment and tracked payments
-              separately from case creation in the partner system.
+              Decoupled payment confirmation from partner clinical case linkage
+              and added an awaiting-payment queue so staff can confirm manual
+              payments and assign medications before clinical records activate.
             </li>
           </ul>
         </article>
@@ -237,22 +245,19 @@
         <article>
           <div class="entry-heading">
             <h3>
-              Front-End Developer | <a href="https://ecotrust.ir/">EcoTrust</a>
+              Frontend Developer | <a href="https://ecotrust.ir/">EcoTrust</a>
             </h3>
-            <p class="dates">Jan - Jul 2026</p>
+            <p class="dates">Jan – Jul 2026</p>
           </div>
           <ul>
             <li>
-              Collaborated on several redesigns of the investment app and
-              refactored the React code behind them.
+              Rewrote React layouts across the investment app to preserve
+              TanStack Query state during re-renders, eliminating recurring
+              request retry loops.
             </li>
             <li>
-              Helped resolve recurring frontend errors and warnings that
-              appeared in Sentry and during normal use.
-            </li>
-            <li>
-              Helped fix React layout bugs that reset TanStack Query state
-              during re-renders, causing failed requests to retry in a loop.
+              Delivered multiple UI redesigns, refactored legacy React views,
+              and resolved recurring production errors surfaced in Sentry.
             </li>
           </ul>
         </article>
@@ -263,108 +268,72 @@
               Senior Full-Stack Engineer |
               <a href="https://md.co.uk/">MD.co.uk</a>
             </h3>
-            <p class="dates">Nov 2024 - Jun 2025</p>
+            <p class="dates">Nov 2024 – Jun 2025</p>
           </div>
           <ul>
             <li>
-              Led development of a drag-and-drop site builder with content
-              management, menu and form builders, and image uploads.
+              Led development of a dual-renderer CMS platform featuring a
+              Markdown template renderer, a drag-and-drop site builder, menu and
+              form builders, and an extensible prebuilt UI component library,
+              backed by a Laravel and MySQL REST API.
             </li>
             <li>
-              Consolidated legacy sites on the new platform and improved website
-              performance and search visibility.
+              Consolidated five legacy websites onto the new platform, improving
+              page performance and SEO.
             </li>
             <li>
-              Refactored a patient and clinician application and replaced
-              duplicated interface code with reusable components.
+              Refactored the patient-clinician app, cutting 10,000+ duplicate UI
+              lines with reusable components.
             </li>
           </ul>
         </article>
       </section>
 
       <div class="second-page">
-        <p class="continuation">Pezhman Ghavami | Full-Stack Engineer</p>
+        <p class="continuation">Pezhman Ghavami | Senior Frontend Engineer</p>
         <section aria-labelledby="experience-continued">
           <h2 id="experience-continued">Professional experience (continued)</h2>
           <article>
             <div class="entry-heading">
-              <h3>Front-End Developer | Quarkino</h3>
-              <p class="dates">Jul 2023 - Nov 2024</p>
+              <h3>Frontend Developer | Quarkino</h3>
+              <p class="dates">Jul 2023 – Nov 2024</p>
             </div>
             <ul>
               <li>
-                Migrated legacy Vue 2 applications to Next.js and helped rebuild
-                the core product and client sites for ICIB and Depoint in React.
+                Migrated legacy Vue 2 applications to Next.js and rebuilt the
+                core product and two client web applications in React.
               </li>
               <li>
-                Created a reusable Next.js starter and consolidated frontend
-                applications in a monorepo.
+                Standardized frontend architecture with a reusable Next.js
+                starter and consolidated frontend applications into a monorepo.
               </li>
-              <li>
-                Built a software development kit for the company's headless
-                content management system.
-              </li>
+              <li>Built an SDK for the company's headless CMS.</li>
             </ul>
           </article>
 
           <article>
             <div class="entry-heading">
               <h3>Full-Stack Engineer and Co-Founder | Rayabot</h3>
-              <p class="dates">May 2017 - Feb 2022</p>
+              <p class="dates">May 2017 – Feb 2022</p>
             </div>
             <ul>
               <li>
-                Led a small engineering and design team that launched a trading
-                software platform.
+                Co-founded a trading software platform and led four developers
+                and a UI/UX designer from initial build through launch.
               </li>
               <li>
-                Built a React admin dashboard and wrote Jest tests for the admin
-                and user dashboards.
+                Built the React admin dashboard and wrote Jest tests across the
+                admin and user dashboards.
               </li>
               <li>
-                Built D3.js visualizations for trade logs and developed trading
+                Created D3.js trade-log visualizations alongside custom
                 indicators and automation for cTrader and TradingView.
               </li>
               <li>
-                Optimized the trading algorithm to run historical simulations
-                faster.
+                Optimized the core trading algorithm to run historical
+                backtesting simulations 40% faster.
               </li>
             </ul>
-          </article>
-        </section>
-
-        <section aria-labelledby="projects">
-          <h2 id="projects">Selected projects</h2>
-          <article class="project">
-            <h3>
-              <a href="https://github.com/PezhmanGhavami/clothing-shop"
-                >Clothing Shop</a
-              >
-            </h3>
-            <p>
-              Next.js storefront with static generation, incremental
-              regeneration, and a catalog built with Prisma and PostgreSQL.
-            </p>
-          </article>
-          <article class="project">
-            <h3>
-              <a href="https://github.com/PezhmanGhavami/chat-app">Chat App</a>
-            </h3>
-            <p>
-              Chat prototype with real-time messaging over Socket.IO and
-              peer-to-peer calls over WebRTC.
-            </p>
-          </article>
-          <article class="project">
-            <h3>
-              <a href="https://github.com/PezhmanGhavami/sorting-visualizer"
-                >Sorting Visualizer</a
-              >
-            </h3>
-            <p>
-              Interactive React app that lets users follow sorting algorithms
-              step by step and rewind their progress.
-            </p>
           </article>
         </section>
 
@@ -391,7 +360,9 @@
             </div>
             <div>
               <dt>AI engineering</dt>
-              <dd>Agentic workflows, agent harness design, tool integration</dd>
+              <dd>
+                Agentic workflows, agent harness design, MCP tool integration
+              </dd>
             </div>
           </dl>
         </section>
@@ -401,7 +372,7 @@
           <div class="education">
             <div class="entry-heading">
               <h3>Bachelor of Information Technology | Azad University</h3>
-              <p class="dates">Sep 2016 - Dec 2020</p>
+              <p class="dates">Sep 2016 – Dec 2020</p>
             </div>
             <p>Shiraz, Iran</p>
           </div>
